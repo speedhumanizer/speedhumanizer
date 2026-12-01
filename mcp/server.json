@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.speedhumanizer/humanizer",
+  "title": "SpeedHumanizer",
+  "description": "Humanize AI text and Word (.docx) files so they read naturally, and check AI scores.",
+  "websiteUrl": "https://speedhumanizer.ai/ai-humanizer-api",
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://speedhumanizer.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key from https://speedhumanizer.ai/ai-humanizer-api (or connect with OAuth)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "speedhumanizer-mcp",
+      "version": "1.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SPEEDHUMANIZER_API_KEY",
+          "description": "API key from https://speedhumanizer.ai/ai-humanizer-api",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

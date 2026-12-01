@@ -1,0 +1,29 @@
+{
+  "name": "speedhumanizer-mcp",
+  "version": "1.1.0",
+  "description": "Humanize AI text and Word (.docx) files so they read naturally, and check AI scores.",
+  "mcpName": "ai.speedhumanizer/humanizer",
+  "type": "module",
+  "bin": {
+    "speedhumanizer-mcp": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-humanizer",
+    "humanize-ai-text",
+    "ai-detector",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://speedhumanizer.ai/ai-humanizer-api",
+  "license": "MIT"
+}
