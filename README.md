@@ -1,5 +1,7 @@
 # SpeedHumanizer
 
+[![SpeedHumanizer MCP connector](https://glama.ai/mcp/connectors/ai.speedhumanizer/humanizer/badges/score.svg)](https://glama.ai/mcp/connectors/ai.speedhumanizer/humanizer)
+
 Agent Skill and MCP server for [SpeedHumanizer](https://speedhumanizer.ai), an AI humanizer and AI detector. Rewrite AI-assisted drafts so they read naturally, keep every fact intact, and check the result with an AI detector, from Claude, ChatGPT, Cursor, VS Code or any MCP client.
 
 | Folder | What it is |
