@@ -4,6 +4,7 @@
 Usage:
   python3 speedhumanizer.py detect   [FILE]                 # AI score per paragraph (free)
   python3 speedhumanizer.py humanize [FILE] [--mode MODE]   # MODE: humanize (default) | paraphrase
+  Add --language es|pt|fr|de|id|ja|ko|ru|hi to detect or humanize when the text is not in English.
   python3 speedhumanizer.py job JOB_ID                      # fetch a job that was still running
   python3 speedhumanizer.py balance
 
@@ -62,11 +63,21 @@ def read_text(args):
     return sys.stdin.read()
 
 
+def take_option(args, name):
+    """Remove `name VALUE` from args; return the remaining args and the value (or None)."""
+    if name not in args:
+        return args, None
+    i = args.index(name)
+    return args[:i] + args[i + 2:], (args[i + 1] if i + 1 < len(args) else None)
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return
     cmd, rest = argv[0], argv[1:]
+    rest, language = take_option(rest, "--language")
+    lang = {"language": language} if language else {}
     if cmd == "balance":
         print(json.dumps(call("GET", "/api/v1/account")[1], indent=2))
     elif cmd == "job":
@@ -75,15 +86,11 @@ def main(argv):
         print(json.dumps(call("GET", f"/api/v1/jobs/{rest[0]}")[1], indent=2))
     elif cmd == "detect":
         text = read_text(rest).strip()
-        print(json.dumps(call("POST", "/api/v1/detect", {"text": text})[1], indent=2))
+        print(json.dumps(call("POST", "/api/v1/detect", {"text": text, **lang})[1], indent=2))
     elif cmd == "humanize":
-        mode = "humanize"
-        if "--mode" in rest:
-            i = rest.index("--mode")
-            mode = rest[i + 1] if i + 1 < len(rest) else mode
-            rest = rest[:i] + rest[i + 2:]
+        rest, mode = take_option(rest, "--mode")
         text = read_text(rest).strip()
-        status, job = call("POST", "/api/v1/humanize", {"text": text, "mode": mode})
+        status, job = call("POST", "/api/v1/humanize", {"text": text, "mode": mode or "humanize", **lang})
         # 202 = still running: poll the job (polling is free)
         deadline = time.time() + 600
         while status == 202 or job.get("status") in ("queued", "running"):
